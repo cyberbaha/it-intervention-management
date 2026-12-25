@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header bg-white">
             <h2 class="h5 mb-0">Connexion</h2>
         </div>
@@ -24,9 +24,7 @@
                     <label for="remember_me" class="form-check-label">Se souvenir de moi</label>
                 </div>
 
-                <div class="d-flex align-items-center justify-content-between">
-                    <a class="small" href="{{ route('register') }}">Pas encore de compte ?</a>
-
+                <div class="d-flex align-items-center justify-content-end">
                     @if (Route::has('password.request'))
                         <a class="small" href="{{ route('password.request') }}">Mot de passe oublié ?</a>
                     @endif

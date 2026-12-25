@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Auth;
 
-use App\Providers\RouteServiceProvider;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -10,23 +10,30 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_registration_screen_can_be_rendered()
+    public function test_public_registration_screen_is_not_available()
     {
-        $response = $this->get('/register');
-
-        $response->assertStatus(200);
+        $this->get('/register')->assertNotFound();
     }
 
-    public function test_new_users_can_register()
+    public function test_public_registration_endpoint_is_not_available()
     {
-        $response = $this->post('/register', [
-            'name' => 'Test User',
+        $this->post('/register', [
+            'nom' => 'Test',
+            'prenom' => 'Utilisateur',
             'email' => 'test@example.com',
-            'password' => 'password',
-            'password_confirmation' => 'password',
-        ]);
+            'password' => 'fixture-password-123',
+            'password_confirmation' => 'fixture-password-123',
+        ])->assertNotFound();
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(RouteServiceProvider::HOME);
+        $this->assertGuest();
+        $this->assertSame(0, User::count());
+    }
+
+    public function test_login_page_does_not_link_to_public_registration()
+    {
+        $response = $this->get('/login');
+
+        $response->assertOk();
+        $response->assertDontSee('Pas encore de compte');
     }
 }

@@ -1,20 +1,36 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="fr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ config('app.name', "Plateforme d'intervention et de dépannage informatique") }}</title>
 
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        @if (file_exists(public_path('images/cofat-logo.png')))
+            <link rel="icon" type="image/png" href="{{ asset('images/cofat-logo.png') }}">
+        @endif
+
+        <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+        <style>
+            body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #fff; }
+            .card { border: 1px solid #dee2e6; border-radius: 4px; }
+            .cofat-logo-auth { max-height: 76px; max-width: 240px; width: auto; height: auto; object-fit: contain; }
+        </style>
     </head>
-    <body class="bg-light d-flex align-items-center py-5">
+    <body class="bg-white d-flex align-items-center py-3">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-md-6 col-lg-5">
-                    <div class="text-center mb-4">
-                        <span class="badge bg-primary text-white fs-5">Système de Helpdesk &amp; Gestion de Parc Informatique</span>
+                    <div class="text-center mb-3">
+                        @if (file_exists(public_path('images/cofat-logo.png')))
+                            <div class="mb-2">
+                                <img src="{{ asset('images/cofat-logo.png') }}" alt="COFAT"
+                                     class="cofat-logo-auth">
+                            </div>
+                        @endif
+                        <div class="fw-bold text-dark">{{ config('app.name', "Plateforme d'intervention et de dépannage informatique") }}</div>
+                        <div class="text-muted small mt-1">Gestion des interventions et du parc informatique</div>
                     </div>
 
                     @if (session('status'))
@@ -38,6 +54,6 @@
             </div>
         </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     </body>
 </html>

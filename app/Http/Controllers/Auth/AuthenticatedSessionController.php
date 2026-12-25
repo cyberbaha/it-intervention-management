@@ -32,7 +32,16 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+        // L'utilisateur atterrit sur son tableau de bord métier.
+        if ($request->user()->isAdministrateur()) {
+            $home = '/admin/dashboard';
+        } elseif ($request->user()->isTechnicien()) {
+            $home = '/technicien/interventions';
+        } else {
+            $home = RouteServiceProvider::HOME;
+        }
+
+        return redirect()->intended($home);
     }
 
     /**

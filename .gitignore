@@ -1,15 +1,56 @@
+# Composer / npm dependencies
+/vendor
 /node_modules
+
+# Laravel environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and debug artifacts
+*.log
+*.log.*
+/logs/
+/php_serve*.log
+.phpunit.result.cache
+/.phpunit.cache
+npm-debug.log*
+yarn-error.log*
+
+# Runtime caches and storage
+/bootstrap/cache/*.php
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*.log
 /public/hot
 /public/storage
-/storage/*.key
-/vendor
-.env
-.env.backup
-.phpunit.result.cache
+
+# Compiled frontend assets
+/public/build
+/public/mix-manifest.json
+
+# Database dumps, backups, and local data
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.backup
+/backups/
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+/.idea
+/.vscode
+*.swp
+*.swo
+
+# Local tooling / Docker overrides
 docker-compose.override.yml
 Homestead.json
 Homestead.yaml
-npm-debug.log
-yarn-error.log
-/.idea
-/.vscode

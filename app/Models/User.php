@@ -10,7 +10,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
-class User extends Authenticatable
+class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -52,18 +52,11 @@ class User extends Authenticatable
     // Accessors / Mutators
     // ------------------------------------------------------------------
 
-    /**
-     * Get the user's full name (Prénom + Nom).
-     */
     public function getFullNameAttribute(): string
     {
         return $this->prenom . ' ' . $this->nom;
     }
 
-    /**
-     * Allow setting via 'mot_de_passe' (maps to password column).
-     * User::create(['mot_de_passe' => 'secret'])
-     */
     public function setMotDePasseAttribute(string $value): void
     {
         $this->attributes['password'] = \Illuminate\Support\Facades\Hash::make($value);
@@ -89,39 +82,65 @@ class User extends Authenticatable
     }
 
     // ------------------------------------------------------------------
+    // Suppression
+    // ------------------------------------------------------------------
+
+    public function aDesRessourcesLiees(): bool
+    {
+        return $this->resumerDependances() !== '';
+    }
+
+    public function resumerDependances(): string
+    {
+        $counts = [
+            'intervention demandée' => (int) $this->interventions_created_count,
+            'intervention assignée' => (int) $this->interventions_assigned_count,
+            'équipement' => (int) $this->equipements_count,
+            'action technique' => (int) $this->actions_count,
+            'article' => (int) $this->base_de_connaissances_count,
+        ];
+
+        $parts = [];
+        foreach ($counts as $label => $n) {
+            if ($n > 0) {
+                $parts[] = $n . ' ' . \Illuminate\Support\Str::plural($label, $n);
+            }
+        }
+
+        return implode(', ', $parts);
+    }
+
+    // ------------------------------------------------------------------
     // Relationships
     // ------------------------------------------------------------------
 
-    /**
-     * Equipment currently assigned to this user.
-     */
     public function equipements(): HasMany
     {
         return $this->hasMany(Equipement::class, 'id_utilisateur');
     }
 
     /**
-     * Tickets created by this user (as demandeur).
+     * Intervention requests submitted by this user (as demandeur).
      */
-    public function ticketsCreated(): HasMany
+    public function interventionsCreated(): HasMany
     {
-        return $this->hasMany(Ticket::class, 'id_demandeur');
+        return $this->hasMany(Intervention::class, 'id_demandeur');
     }
 
     /**
-     * Tickets assigned to this user (as technicien).
+     * Intervention requests assigned to this user (as technicien).
      */
-    public function ticketsAssigned(): HasMany
+    public function interventionsAssigned(): HasMany
     {
-        return $this->hasMany(Ticket::class, 'id_technicien');
+        return $this->hasMany(Intervention::class, 'id_technicien');
     }
 
     /**
-     * Interventions authored by this user.
+     * Technical actions recorded by this user.
      */
-    public function interventions(): HasMany
+    public function actions(): HasMany
     {
-        return $this->hasMany(Intervention::class, 'id_utilisateur');
+        return $this->hasMany(InterventionAction::class, 'id_utilisateur');
     }
 
     /**

@@ -18,13 +18,18 @@ class CheckRole
      * @param  string  $allowedRoles  comma-separated list of Role constants, e.g. 'Employé,Technicien'
      * @return \Illuminate\Http\Response|\Illuminate\Http\RedirectResponse
      */
-    public function handle(Request $request, Closure $next, string $allowedRoles)
+    public function handle(Request $request, Closure $next, string ...$allowedRoles)
     {
         if (! $request->user()) {
             return redirect()->route('login');
         }
 
-        $allowed = array_map('trim', explode(',', $allowedRoles));
+        $allowed = [];
+        foreach ($allowedRoles as $group) {
+            foreach (explode(',', $group) as $role) {
+                $allowed[] = trim($role);
+            }
+        }
 
         if (! in_array($request->user()->role, $allowed, true)) {
             abort(403, 'Accès non autorisé.');

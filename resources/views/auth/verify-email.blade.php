@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-body">
             <p class="mb-1">
                 Merci pour votre inscription ! Avant de commencer, veuillez vérifier votre adresse e-mail

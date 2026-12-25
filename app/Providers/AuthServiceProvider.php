@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
+use App\Models\BaseDeConnaissance;
+use App\Models\Intervention;
+use App\Policies\BaseDeConnaissancePolicy;
+use App\Policies\InterventionPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
-use Illuminate\Support\Facades\Gate;
 
 class AuthServiceProvider extends ServiceProvider
 {
@@ -13,7 +16,8 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        Intervention::class => InterventionPolicy::class,
+        BaseDeConnaissance::class => BaseDeConnaissancePolicy::class,
     ];
 
     /**
@@ -24,7 +28,5 @@ class AuthServiceProvider extends ServiceProvider
     public function boot()
     {
         $this->registerPolicies();
-
-        //
     }
 }

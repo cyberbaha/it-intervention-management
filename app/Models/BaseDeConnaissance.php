@@ -11,15 +11,37 @@ class BaseDeConnaissance extends Model
     use HasFactory;
 
     /**
+     * Catégories proposées pour les articles.
+     *
+     * @var array<int, string>
+     */
+    public const CATEGORIES = [
+        'Général',
+        'Matériel',
+        'Réseau',
+        'Système',
+        'Logiciel',
+        'Messagerie',
+        'Imprimante',
+        'Sécurité',
+        'Autre',
+    ];
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var array<int, string>
      */
     protected $fillable = [
         'titre',
+        'categorie',
         'probleme',
         'solution',
         'id_auteur',
+    ];
+
+    protected $casts = [
+        'id_auteur' => 'integer',
     ];
 
     // ------------------------------------------------------------------
@@ -27,7 +49,7 @@ class BaseDeConnaissance extends Model
     // ------------------------------------------------------------------
 
     /**
-     * The user (technician/admin) who authored this article.
+     * The user (administrator) who authored this article.
      */
     public function auteur(): BelongsTo
     {

@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <div class="card shadow-sm">
+    <div class="card">
         <div class="card-header bg-white">
             <h2 class="h5 mb-0">Réinitialiser le mot de passe</h2>
         </div>

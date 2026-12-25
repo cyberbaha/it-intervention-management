@@ -58,6 +58,8 @@ class Kernel extends HttpKernel
         'auth.basic' => \Illuminate\Auth\Middleware\AuthenticateWithBasicAuth::class,
         'cache.headers' => \Illuminate\Http\Middleware\SetCacheHeaders::class,
         'can' => \Illuminate\Auth\Middleware\Authorize::class,
+        // Doit pointer vers la classe du projet : une classe inexistante
+        // fait échouer la résolution du middleware (erreur 500 sur /login).
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'role' => \App\Http\Middleware\CheckRole::class,
         'password.confirm' => \Illuminate\Auth\Middleware\RequirePassword::class,
