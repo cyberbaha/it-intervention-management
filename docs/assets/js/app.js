@@ -871,7 +871,7 @@
         const profiles = [getUser(1), getUser(2), getUser(4)].map(profileCard).join('');
         return '<div class="login-page">' +
             '<section class="login-showcase" aria-labelledby="showcase-title">' +
-            '<div class="showcase-brand"><span class="showcase-logo"><img src="assets/images/cofat-logo.png" alt="COFAT"></span></div>' +
+            '<div class="showcase-brand"><span class="showcase-logo"><img src="assets/images/cofat-logo-light.png" alt="COFAT"></span></div>' +
             '<div class="showcase-copy">' +
             '<span class="showcase-eyebrow">Portail de support informatique</span>' +
             '<h1 id="showcase-title">Un support IT plus <span>simple, rapide et transparent.</span></h1>' +
@@ -998,7 +998,7 @@
             '<aside class="sidebar" id="sidebar" aria-label="Barre latérale">' +
             '<div class="sidebar-top"><div class="sidebar-brand-row">' +
             '<a class="sidebar-brand" href="' + homeFor(user) + '" aria-label="Portail COFAT — Accueil">' +
-            '<span class="brand-logo"><img src="assets/images/cofat-logo.png" alt="COFAT"></span>' +
+            '<span class="brand-logo"><img src="assets/images/cofat-logo-light.png" alt="COFAT"></span>' +
             '<span class="brand-text"><strong>Support IT</strong><small>Portail COFAT</small></span></a>' +
             '<button type="button" class="sidebar-close" data-action="close-sidebar" aria-label="Fermer le menu">' + icon('x', 18) + '</button>' +
             '</div></div>' +
